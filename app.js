@@ -1,9 +1,16 @@
 // Fetch data from the API to get started.
 async function fetchCountryData() {
-    const response = await fetch('https://restcountries.com/v3.1/all');
-    const countries = await response.json();
-    return countries;
+    const response = await fetch(
+        'https://restcountries.com/v3.1/all?fields=name,population,languages,flags'
+    );
+
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
 }
+
 
 // Get the top 10 most populated countries from api.
 function getTop10MostPopulated(countries) {
